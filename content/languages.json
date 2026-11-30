@@ -3,8 +3,8 @@
   "vi": true,
   "ja": true,
   "ko": true,
-  "idPage": true,
-  "viPage": true,
+  "idPage": false,
+  "viPage": false,
   "jaPage": true,
   "koPage": true
 }
