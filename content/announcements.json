@@ -33,9 +33,9 @@
       "heightMode": "inherit"
     },
     {
-      "title": "12月休診通知",
+      "title": "休診通知",
       "date": "2026-12-25",
-      "body": "2026/12/25 整天休診。",
+      "body": "2026/12/25 整天休診。\n\n2027/01/01 整天休診。",
       "show": true,
       "pinned": true,
       "heightMode": "inherit"
