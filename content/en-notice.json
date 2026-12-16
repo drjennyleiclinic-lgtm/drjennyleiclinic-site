@@ -17,9 +17,9 @@
     {
       "show": true,
       "date": "2026-12-16",
-      "en": "The clinic will be closed whole day on 2026/12/25.",
+      "en": "The clinic will be closed whole day on 2026/12/25 and 2027/01/01.",
       "other": null,
-      "until": ""
+      "until": "2027-01-03"
     }
   ]
 }
