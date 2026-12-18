@@ -394,6 +394,19 @@ const OG_END = '<!--OG:END-->';
   if (!clinicLd.sameAs.length) delete clinicLd.sameAs;
   if (!clinicLd.medicalSpecialty.length) delete clinicLd.medicalSpecialty;
 
+  /* 網站名稱（WebSite 結構化資料）：告訴 Google 這個網站叫「晨昕診所」，
+     搜尋結果上方才會顯示「晨昕診所」而不是網址 jennyleiclinic.com。
+     Google 規定只能放在網域根目錄的首頁，且名稱要跟 <title>、og:site_name、頁首一致。
+     alternateName＝Google 不採用主名稱時的備選（英文名）。 */
+  const websiteLd = homeUrl ? {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE.name,
+    alternateName: (Array.isArray(SITE.altNames) && SITE.altNames.length) ? SITE.altNames : ["Dr. Jenny Lei's Clinic"],
+    url: homeUrl,
+    inLanguage: 'zh-Hant'
+  } : null;
+
   const block = [
     OG_START,
     '<!-- 以下由 build.js 自動產生，資料來自後台「診所資料」。手動修改會在下次部署被覆蓋。 -->',
@@ -406,8 +419,9 @@ const OG_END = '<!--OG:END-->';
     '<meta property="og:image" content="' + esc(ogImg) + '">',
     '<meta name="twitter:card" content="summary_large_image">',
     '<script type="application/ld+json">' + JSON.stringify(clinicLd) + '</script>',
+    websiteLd ? '<script type="application/ld+json">' + JSON.stringify(websiteLd) + '</script>' : '',
     OG_END
-  ].join('\n');
+  ].filter(Boolean).join('\n');
 
   fs.writeFileSync(path.join(ROOT, 'index.html'),
     indexHtml.slice(0, s) + block + indexHtml.slice(e + OG_END.length));
