@@ -397,12 +397,13 @@ const OG_END = '<!--OG:END-->';
   /* 網站名稱（WebSite 結構化資料）：告訴 Google 這個網站叫「晨昕診所」，
      搜尋結果上方才會顯示「晨昕診所」而不是網址 jennyleiclinic.com。
      Google 規定只能放在網域根目錄的首頁，且名稱要跟 <title>、og:site_name、頁首一致。
-     alternateName＝Google 不採用主名稱時的備選（英文名）。 */
+     alternateName＝Google 不採用主名稱時的備選，依序嘗試。舊站 jenny-clinic.com 也叫「晨昕診所」，
+     Google 有可能不讓兩個網站用同一個名稱，所以第一個備選放中文，確保顯示中文而不是英文。 */
   const websiteLd = homeUrl ? {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: SITE.name,
-    alternateName: (Array.isArray(SITE.altNames) && SITE.altNames.length) ? SITE.altNames : ["Dr. Jenny Lei's Clinic"],
+    alternateName: (Array.isArray(SITE.altNames) && SITE.altNames.length) ? SITE.altNames : ["晨昕診所 中山內科", "Dr. Jenny Lei's Clinic"],
     url: homeUrl,
     inLanguage: 'zh-Hant'
   } : null;
